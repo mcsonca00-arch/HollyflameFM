@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Радиостанция Holly Flame</title>
+    <!-- Подключаем Google Fonts для современного вида -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <style>
+    /* Переменные CSS для удобства управления цветами и шрифтами */
+:root {
+    --bg-color: #1a1a2e; /* Темно-синий/фиолетовый фон */
+    --primary-color: #e94560; /* Ярко-красный/розовый для акцентов */
+    --secondary-color: #0f3460; /* Более глубокий синий */
+    --text-color: #e0e0e0; /* Светлый текст */
+    --highlight-color: #ffcc00; /* Золотистый для особого выделения */
+    --card-bg: rgba(15, 52, 96, 0.8); /* Фон карточек */
+    --font-primary: 'Montserrat', sans-serif;
+    --font-secondary: 'Poppins', sans-serif;
+}
+
+/* Общие стили и сброс */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-secondary);
+    text-align: center;
+    background-color: var(--bg-color);
+    background-image: linear-gradient(rgba(26, 26, 46, 0.85), rgba(26, 26, 46, 0.85)), 
+                      url('https://source.unsplash.com/1600x900/?music,radio,flame,fire');
+    background-size: cover;
+    background-attachment: fixed; /* Параллакс-эффект */
+    background-position: center;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.main-header {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 15px 0;
+    backdrop-filter: blur(5px); /* Эффект размытия */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-logo {
+    font-family: var(--font-primary);
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--highlight-color);
+    text-decoration: none;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo i {
+    animation: flame 1.5s infinite alternate;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu li {
+    margin-left: 30px;
+}
+
+.nav-menu a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1.1em;
+    font-weight: 400;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    position: relative;
+}
+
+.nav-menu a:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+    text-shadow: 0 0 8px var(--primary-color);
+}
+
+.nav-menu a:hover:after {
+    width: 100%;
+}
+
+/* Main Content */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.hero-section {
+    margin-bottom: 50px;
+    max-width: 900px;
+}
+
+.main-title {
+    font-family: var(--font-primary);
+    color: var(--text-color);
+    text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.8);
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    line-height: 1.2;
+    animation: fadeIn 1.5s ease-out forwards; /* Анимация появления */
+}
+
+.main-title .highlight {
+    color: var(--highlight-color);
+    text-shadow: 0 0 15px var(--highlight-color); /* Эффект свечения */
+    display: inline-block;
+    animation: pulse 2s infinite ease-in-out; /* Анимация пульсации */
+}
+
+.tagline {
+    font-size: 1.6em;
+    color: var(--primary-color);
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.7);
+    margin-top: 20px;
+    animation: fadeIn 2s ease-out forwards;
+    animation-delay: 0.5s;
+    opacity: 0; /* Изначально скрыт для анимации */
+}
+
+/* Player Section */
+.player-section {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.player-container {
+    background: rgba(255, 255, 255, 0.1); /* Полупрозрачный фон */
+    backdrop-filter: blur(15px); /* Эффект "стекла" */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+    animation: slideUp 1.5s ease-out forwards; /* Анимация появления */
+    animation-delay: 1s;
+    opacity: 0;
+}
+
+.now-playing {
+    font-size: 1.3em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--highlight-color);
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+}
+
+.track-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.track-art {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--primary-color), var(--highlight-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: rotate 10s linear infinite;
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.5);
+}
+
+.track-art i {
+    font-size: 24px;
+    color: white;
+}
+
+.track-details {
+    text-align: left;
+}
+
+#current-track {
+    font-family: var(--font-primary);
+    font-weight: 700;
+    font-size: 1.2em;
+}
+
+#current-artist {
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+#radio-player {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    filter: invert(0.9) hue-rotate(180deg); /* Инвертируем цвета для темной темы */
+}
+
+.listen-message {
+    font-size: 1.3em;
+    margin-top: 25px;
+    color: var(--text-color);
+}
+
+.action-button {
+    display: inline-block;
+    padding: 14px 30px;
+    margin-top: 30px;
+    font-size: 1.3em;
+    color: var(--text-color);
+    background-color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.4s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.action-button:hover {
+    background-color: #cf3750; /* Чуть темнее */
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Info Sections */
+.info-section {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 40px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    text-align: left;
+}
+
+.section-title {
+    font-family: var(--font-primary);
+    color: var(--highlight-color);
+    font-size: 2.2em;
+    margin-bottom: 25px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+.section-text {
+    font-size: 1.1em;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.feature-icon {
+    font-size: 2.5em;
+    color: var(--highlight-color);
+    margin-bottom: 15px;
+}
+
+.feature-title {
+    font-family: var(--font-primary);
+    font-size: 1.4em;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+/* Schedule List */
+.schedule-list {
+    list-style: none;
+    margin-top: 20px;
+}
+
+.schedule-item {
+    background: rgba(255, 255, 255, 0.05);
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+.schedule-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.time-badge {
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    min-width: 100px;
+    text-align: center;
+    margin-right: 15px;
+}
+
+.schedule-content {
+    flex-grow: 1;
+    text-align: left;
+}
+
+.schedule-title {
+    font-weight: bold;
+    color: var(--highlight-color);
+    margin-bottom: 5px;
+}
+
+/* Footer */
+.main-footer {
+    margin-top: auto; /* Прижимает футер к низу */
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 30px 0;
+    backdrop-filter: blur(5px);
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 15px 0;
+}
+
+.social-links a {
+    color: var(--text-color);
+    font-size: 1.5em;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+/* Анимации */
+@keyframes pulse {
+    0% { transform: scale(1); text-shadow: 0 0 15px var(--highlight-color); }
+    50% { transform: scale(1.03); text-shadow: 0 0 25px var(--highlight-color), 0 0 10px var(--primary-color); }
+    100% { transform: scale(1); text-shadow: 0 0 15px var(--highlight-color); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flame {
+    0%, 100% { color: var(--highlight-color); text-shadow: 0 0 5px var(--highlight-color); }
+    50% { color: var(--primary-color); text-shadow: 0 0 15px var(--primary-color); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .main-nav {
+        flex-direction: column;
+    }
+    .nav-menu {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-menu li {
+        margin: 5px 15px;
+    }
+    .main-title {
+        font-size: 2.5em;
+    }
+    .tagline {
+        font-size: 1.2em;
+    }
+    .player-container {
+        padding: 20px;
+        margin: 0 10px;
+    }
+    .now-playing, .listen-message {
+        font-size: 1.1em;
+    }
+    .action-button {
+        padding: 10px 20px;
+        font-size: 1.1em;
+    }
+    .info-section {
+        padding: 25px 20px;
+        margin: 30px 10px;
+    }
+    .section-title {
+        font-size: 1.8em;
+    }
+    .schedule-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .time-badge {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2em;
+    }
+    .nav-logo {
+        font-size: 1.5em;
+    }
+    .nav-menu a {
+        font-size: 0.9em;
+    }
+    .track-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    .track-details {
+        text-align: center;
+    }
+}
+   </style>
+</head>
+<body>
+    <header class="main-header">
+        <nav class="main-nav">
+            <a href="#" class="nav-logo"><i class="fas fa-fire"></i> Holly Flame</a>
+            <ul class="nav-menu">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#features">Преимущества</a></li>
+                <li><a href="#schedule">Расписание</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="hero-section">
+            <h1 class="main-title">Добро пожаловать на радиостанцию <span class="highlight">Holly Flame!</span></h1>
+            <p class="tagline">Ваша музыка, ваш ритм, ваш огонь. Зажигаем эфир с 2015 года!</p>
+        </section>
+
+        <section class="player-section">
+            <div class="player-container">
+                <div class="now-playing">Сейчас в эфире:</div>
+                <div class="track-info">
+                    <div class="track-art">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="track-details">
+                        <div id="current-track">Live Stream</div>
+                        <div id="current-artist">Holly Flame Radio</div>
+                    </div>
+                </div>
+                <audio id="radio-player" controls>
+                    <source src="https://uk3freenew.listen2myradio.com/live.mp3?typeportmount=s1_31385_stream_219294268" type="audio/mpeg">
+                    Ваш браузер не поддерживает аудиоплеер.
+                </audio>
+                <p class="listen-message">Слушайте нас в любое время по всему миру!</p>
+                <button id="subscribe-button" class="action-button">Подписаться на новости</button>
+            </div>
+        </section>
+
+        <section id="about" class="info-section">
+            <h2 class="section-title">О нашем радио</h2>
+            <p class="section-text">Holly Flame Radio — это уникальная радиостанция, которая вот уже более 8 лет дарит своим слушателям только самую лучшую музыку различных жанров. Мы начали вещание в 2015 году с целью создания музыкального пространства, где каждый найдет что-то по душе.</p>
+            <p class="section-text">Наша команда профессиональных диджеев и музыкальных экспертов тщательно отбирает треки для эфира, чтобы вы всегда наслаждались качественным звучанием. Мы гордимся тем, что поддерживаем независимых исполнителей и открываем новые таланты для широкой аудитории.</p>
+        </section>
+
+        <section id="features" class="info-section">
+            <h2 class="section-title">Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3 class="feature-title">Вещание по всему миру</h3>
+                    <p>Слушайте наше радио из любой точки земного шара через интернет</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-music"></i></div>
+                    <h3 class="feature-title">Разнообразие жанров</h3>
+                    <p>От поп-музыки до рока, от электроники до джаза - у нас есть всё</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-broadcast-tower"></i></div>
+                    <h3 class="feature-title">Круглосуточный эфир</h3>
+                    <p>Мы вещаем 24/7 без перерывов и рекламных пауз</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="schedule" class="info-section">
+            <h2 class="section-title">Наше расписание</h2>
+            <p class="section-text">Каждый день на Holly Flame Radio наполнен уникальными программами и тематическими подборками:</p>
+            <div id="schedule-container">
+                <p>Загрузка расписания...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="main-footer">
+        <div class="social-links">
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>Свяжитесь с нами: info@hollyflame.ru | +7 (XXX) XXX-XX-XX</p>
+        <p>&copy; 2024 Holly Flame Radio. Все права защищены.</p>
+    </footer>
+
+    <!-- Подключаем наш файл скриптов в конце body для лучшей производительности -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const radioPlayer = document.getElementById('radio-player');
+    const subscribeButton = document.getElementById('subscribe-button');
+    const currentTrackSpan = document.getElementById('current-track');
+    const currentArtistSpan = document.getElementById('current-artist');
+    const trackArt = document.querySelector('.track-art');
+    const scheduleContainer = document.getElementById('schedule-container');
+
+    // Функция для загрузки расписания из текстового файла
+    async function loadSchedule() {
+        try {
+            // Укажите путь к вашему текстовому файлу с расписанием
+            const response = await fetch('schedule.txt?t=' + new Date().getTime());
+            
+            if (!response.ok) {
+                throw new Error('Ошибка при загрузке расписания');
+            }
+            
+            const text = await response.text();
+            parseSchedule(text);
+            
+        } catch (error) {
+            console.error('Ошибка при загрузке расписания:', error);
+            scheduleContainer.innerHTML = '<p class="section-text">Не удалось загрузить расписание. Пожалуйста, попробуйте позже.</p>';
+        }
+    }
+
+    // Функция для парсинга расписания из текста
+    function parseSchedule(text) {
+        const lines = text.split('\n').filter(line => line.trim() !== '');
+        
+        if (lines.length === 0) {
+            scheduleContainer.innerHTML = '<p class="section-text">Расписание временно недоступно.</p>';
+            return;
+        }
+        
+        let scheduleHTML = '<ul class="schedule-list">';
+        
+        lines.forEach(line => {
+            // Предполагаем формат: "Время - Название программы: Описание"
+            const parts = line.split('-');
+            
+            if (parts.length >= 2) {
+                const time = parts[0].trim();
+                const rest = parts.slice(1).join('-');
+                const programParts = rest.split(':');
+                
+                let programName = programParts[0].trim();
+                let programDesc = programParts.length > 1 ? programParts.slice(1).join(':').trim() : '';
+                
+                scheduleHTML += `
+                    <li class="schedule-item">
+                        <div class="time-badge">${time}</div>
+                        <div class="schedule-content">
+                            <div class="schedule-title">${programName}</div>
+                            <div>${programDesc}</div>
+                        </div>
+                    </li>
+                `;
+            } else {
+                // Если формат не соответствует, просто выводим строку
+                scheduleHTML += `
+                    <li class="schedule-item">
+                        <div class="schedule-content">
+                            <div>${line}</div>
+                        </div>
+                    </li>
+                `;
+            }
+        });
+        
+        scheduleHTML += '</ul>';
+        scheduleContainer.innerHTML = scheduleHTML;
+    }
+
+    // Функция для парсинга CSV-подобного файла из DJin Lite
+    function parseCSVLine(line) {
+        const result = [];
+        let current = '';
+        let inQuotes = false;
+        
+        for (let i = 0; i < line.length; i++) {
+            const char = line[i];
+            
+            if (char === '"') {
+                inQuotes = !inQuotes;
+            } else if (char === ',' && !inQuotes) {
+                result.push(current);
+                current = '';
+            } else {
+                current += char;
+            }
+        }
+        
+        result.push(current);
+        return result;
+    }
+
+    // Функция для получения информации о текущем треке из файла DJin Lite
+    async function fetchCurrentTrack() {
+        try {
+            const response = await fetch('nowplaying.txt?t=' + new Date().getTime());
+            
+            if (!response.ok) {
+                throw new Error('Ошибка при получении данных');
+            }
+            
+            const text = await response.text();
+            const lines = text.split('\n').filter(line => line.trim() !== '');
+            
+            // Находим текущий трек на основе текущего времени
+            const now = new Date();
+            const currentHours = now.getHours();
+            const currentMinutes = now.getMinutes();
+            const currentTimeInMinutes = currentHours * 60 + currentMinutes;
+            
+            let currentTrack = "Live Stream";
+            let currentArtist = "Holly Flame Radio";
+            
+            // Парсим файл и находим текущий трек
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].startsWith('"ELEM_INFO"')) {
+                    const fields = parseCSVLine(lines[i]);
+                    
+                    if (fields.length > 30) {
+                        // Извлекаем время начала и название трека
+                        const startTime = fields[28]; // ElemPlanStartTime
+                        const trackName = fields[29]; // ElemName
+                        
+                        if (startTime && trackName) {
+                            // Парсим время начала (формат: "HH:MM:SS.mmm")
+                            const timeParts = startTime.split(':');
+                            if (timeParts.length >= 2) {
+                                const startHours = parseInt(timeParts[0]);
+                                const startMinutes = parseInt(timeParts[1]);
+                                const startTimeInMinutes = startHours * 60 + startMinutes;
+                                
+                                // Если это текущий или следующий трек
+                                if (startTimeInMinutes >= currentTimeInMinutes - 5) {
+                                    // Извлекаем артиста и название из имени файла
+                                    const trackInfo = trackName.split(' - ');
+                                    if (trackInfo.length >= 2) {
+                                        currentArtist = trackInfo[0].trim();
+                                        currentTrack = trackInfo.slice(1).join(' - ').trim();
+                                    } else {
+                                        currentTrack = trackName;
+                                    }
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            
+            // Обновляем информацию о треке
+            currentTrackSpan.textContent = currentTrack;
+            currentArtistSpan.textContent = currentArtist;
+            
+            // Добавляем анимацию для смены трека
+            trackArt.style.animation = 'none';
+            setTimeout(() => {
+                trackArt.style.animation = 'rotate 10s linear infinite';
+            }, 10);
+            
+        } catch (error) {
+            console.error('Ошибка при получении данных о треке:', error);
+            // В случае ошибки можно показать стандартное сообщение
+            currentTrackSpan.textContent = 'Live Stream';
+            currentArtistSpan.textContent = 'Holly Flame Radio';
+        }
+    }
+
+    // Упрощенная функция для получения текущего трека (альтернативный вариант)
+    async function fetchSimpleCurrentTrack() {
+        try {
+            const response = await fetch('nowplaying.txt?t=' + new Date().getTime());
+            
+            if (!response.ok) {
+                throw new Error('Ошибка при получении данных');
+            }
+            
+            const text = await response.text();
+            const lines = text.split('\n').filter(line => line.trim() !== '');
+            
+            // Ищем последний трек в плейлисте (предполагаем, что это текущий)
+            for (let i = lines.length - 1; i >= 0; i--) {
+                if (lines[i].startsWith('"ELEM_INFO"')) {
+                    const fields = parseCSVLine(lines[i]);
+                    
+                    if (fields.length > 29) {
+                        const trackName = fields[29]; // ElemName
+                        
+                        if (trackName) {
+                            // Извлекаем артиста и название из имени файла
+                            const trackInfo = trackName.split(' - ');
+                            if (trackInfo.length >= 2) {
+                                currentArtistSpan.textContent = trackInfo[0].trim();
+                                currentTrackSpan.textContent = trackInfo.slice(1).join(' - ').trim();
+                            } else {
+                                currentTrackSpan.textContent = trackName;
+                                currentArtistSpan.textContent = 'Unknown Artist';
+                            }
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            // Добавляем анимацию для смены трека
+            trackArt.style.animation = 'none';
+            setTimeout(() => {
+                trackArt.style.animation = 'rotate 10s linear infinite';
+            }, 10);
+            
+        } catch (error) {
+            console.error('Ошибка при получении данных о треке:', error);
+            currentTrackSpan.textContent = 'Live Stream';
+            currentArtistSpan.textContent = 'Holly Flame Radio';
+        }
+    }
+
+    // Загружаем расписание при загрузке страницы
+    loadSchedule();
+
+    // Обновляем информацию о треке каждые 30 секунд
+    // Используем упрощенную версию, так как сложная требует точного времени
+    setInterval(fetchSimpleCurrentTrack, 30000);
+    fetchSimpleCurrentTrack(); // Инициализация при загрузке
+
+    // Обработчик для кнопки подписки
+    subscribeButton.addEventListener('click', () => {
+        const email = prompt('Введите ваш email для подписки на новости:');
+        if (email) {
+            alert(`Спасибо за подписку, ${email}! Мы будем держать вас в курсе новостей Holly Flame.`);
+        }
+    });
+
+    // Дополнительные обработчики для аудио
+    radioPlayer.addEventListener('play', () => {
+        trackArt.style.animationPlayState = 'running';
+    });
+
+    radioPlayer.addEventListener('pause', () => {
+        trackArt.style.animationPlayState = 'paused';
+    });
+
+    radioPlayer.addEventListener('error', (e) => {
+        console.error('Ошибка воспроизведения аудио:', e);
+        currentTrackSpan.textContent = 'Ошибка загрузки потока';
+        currentArtistSpan.textContent = 'Попробуйте позже';
+    });
+
+    // Плавный скролл для навигации
+    document.querySelectorAll('.nav-menu a, .action-button').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            if (this.getAttribute('href').startsWith('#')) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>
